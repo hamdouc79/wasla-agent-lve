@@ -115,6 +115,69 @@
       cursor: pointer;
     }
     button:disabled { opacity: 0.5; cursor: default; }
+    .chat { position: relative; }
+    header .call-btn {
+      margin-left: auto;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      font-size: 18px;
+    }
+    #call {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(180deg, #0f5c4c 0%, #0b3d33 100%);
+      color: #fff;
+      text-align: center;
+      z-index: 10;
+    }
+    #call.open { display: flex; }
+    #call .big-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #25d366;
+      display: grid;
+      place-items: center;
+      font-size: 44px;
+      font-weight: 700;
+      margin: 34px 0 16px;
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+    }
+    #call.speaking .big-avatar { animation: pulse 1.2s infinite; }
+    #call.listening .big-avatar { background: #ffffff; color: #0f5c4c; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      100% { box-shadow: 0 0 0 26px rgba(37, 211, 102, 0); }
+    }
+    #call .call-name { font-size: 22px; font-weight: 600; }
+    #call .call-timer { opacity: 0.8; margin-top: 4px; }
+    #call .call-status { margin-top: 18px; font-size: 15px; min-height: 22px; }
+    #call .call-live {
+      margin-top: 14px;
+      width: 100%;
+      min-height: 120px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      text-align: left;
+      line-height: 1.45;
+    }
+    #call .call-live p { margin: 0 0 8px; }
+    #call .hangup {
+      margin-top: auto;
+      width: 64px;
+      height: 64px;
+      background: #e53935;
+      font-size: 26px;
+    }
   </style>
 </head>
 <body>
@@ -125,7 +188,17 @@
         <div class="name">Wasla · La Voie Express</div>
         <div class="status">Assistant suivi colis · répond 24h/24</div>
       </div>
+      <button id="callBtn" class="call-btn" type="button" aria-label="Appeler Wasla" title="Appel vocal">📞</button>
     </header>
+    <section id="call" aria-live="polite">
+      <div>Appel vocal · La Voie Express</div>
+      <div class="big-avatar">W</div>
+      <div class="call-name">Wasla</div>
+      <div class="call-timer" id="callTimer">00:00</div>
+      <div class="call-status" id="callStatus">Connexion…</div>
+      <div class="call-live" id="callLive"></div>
+      <button id="hangup" class="hangup" type="button" aria-label="Raccrocher">✆</button>
+    </section>
     <div class="banner">Prototype de hackathon : données 100 % fictives</div>
     <div id="messages" aria-live="polite"></div>
     <form id="form">
@@ -191,6 +264,148 @@
     });
 
     input.focus();
+
+    // ---- Mode appel vocal (prototype) : reconnaissance + synthèse vocale du navigateur ----
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const callEl = document.getElementById("call");
+    const callStatus = document.getElementById("callStatus");
+    const callLive = document.getElementById("callLive");
+    const callTimer = document.getElementById("callTimer");
+    let inCall = false;
+    let recognition = null;
+    let timerId = null;
+
+    function setCallState(state, text) {
+      callEl.classList.toggle("speaking", state === "speaking");
+      callEl.classList.toggle("listening", state === "listening");
+      callStatus.textContent = text;
+    }
+
+    function addLive(who, text) {
+      const p = document.createElement("p");
+      p.innerHTML = `<strong>${who} :</strong> `;
+      p.appendChild(document.createTextNode(text));
+      callLive.appendChild(p);
+      callLive.scrollTop = callLive.scrollHeight;
+    }
+
+    function toSpeech(text) {
+      return text
+        .split(" / ")[0] // le message de secours est bilingue : on ne lit que la partie française
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+        .replace(/\*\*/g, "")
+        .replace(/LVE-?(\d+)/gi, "L V E $1");
+    }
+
+    function pickVoice() {
+      const voices = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("fr"));
+      return voices.find((v) => /google|microsoft/i.test(v.name)) || voices[0] || null;
+    }
+
+    function speak(text) {
+      return new Promise((resolve) => {
+        if (!inCall) return resolve();
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(toSpeech(text));
+        utterance.lang = "fr-FR";
+        const voice = pickVoice();
+        if (voice) utterance.voice = voice;
+        utterance.rate = 1.05;
+        // Chrome oublie parfois l'événement de fin : filet de sécurité.
+        const safety = setTimeout(resolve, 2000 + text.length * 90);
+        utterance.onend = utterance.onerror = () => { clearTimeout(safety); resolve(); };
+        setCallState("speaking", "Wasla parle…");
+        speechSynthesis.speak(utterance);
+      });
+    }
+
+    function listen() {
+      if (!inCall) return;
+      let finalText = "";
+      recognition = new SpeechRec();
+      recognition.lang = "fr-FR";
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+      setCallState("listening", "À vous, je vous écoute…");
+      recognition.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const result = event.results[i];
+          if (result.isFinal) finalText += result[0].transcript;
+          else interim += result[0].transcript;
+        }
+        callStatus.textContent = `« ${(finalText || interim).trim()} »`;
+      };
+      recognition.onerror = (event) => {
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          setCallState("", "Micro refusé : autorisez le micro dans le navigateur.");
+          inCall = false;
+        }
+      };
+      recognition.onend = () => {
+        if (!inCall) return;
+        const text = finalText.trim();
+        if (!text) return listen();
+        handleUtterance(text);
+      };
+      recognition.start();
+    }
+
+    async function handleUtterance(text) {
+      addLive("Vous", text);
+      addMessage(`📞 ${text}`, "me");
+      setCallState("", "Wasla réfléchit…");
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId, message: text, voice: true }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Erreur");
+        sessionId = data.sessionId;
+        addLive("Wasla", data.reply);
+        addMessage(data.reply, "bot", data.escalated);
+        await speak(data.reply);
+      } catch {
+        await speak("Désolé, la connexion est coupée. Un conseiller va vous rappeler.");
+      }
+      listen();
+    }
+
+    async function startCall() {
+      if (!SpeechRec || !window.speechSynthesis) {
+        addMessage("Le mode appel nécessite Google Chrome ou Microsoft Edge.", "bot");
+        return;
+      }
+      inCall = true;
+      callLive.innerHTML = "";
+      callEl.classList.add("open");
+      const startedAt = Date.now();
+      timerId = setInterval(() => {
+        const s = Math.floor((Date.now() - startedAt) / 1000);
+        callTimer.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      }, 1000);
+      const greeting = "Bonjour, ici Wasla, l'assistant de La Voie Express. Comment puis-je vous aider ?";
+      addLive("Wasla", greeting);
+      addMessage(`📞 ${greeting}`, "bot");
+      await speak(greeting);
+      listen();
+    }
+
+    function endCall() {
+      inCall = false;
+      try { recognition && recognition.abort(); } catch {}
+      speechSynthesis.cancel();
+      clearInterval(timerId);
+      callEl.classList.remove("open", "speaking", "listening");
+      addMessage(`📞 Appel terminé (${callTimer.textContent})`, "bot");
+      callTimer.textContent = "00:00";
+    }
+
+    speechSynthesis && speechSynthesis.getVoices();
+    document.getElementById("callBtn").addEventListener("click", startCall);
+    document.getElementById("hangup").addEventListener("click", endCall);
   </script>
 </body>
 </html>

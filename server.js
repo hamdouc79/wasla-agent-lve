@@ -30,13 +30,13 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && req.url === "/api/chat") {
-      const { sessionId, message } = await readBody(req);
+      const { sessionId, message, voice } = await readBody(req);
       const text = String(message || "").trim().slice(0, 1000);
       if (!text) return sendJson(res, 400, { error: "Message vide" });
       const id = sessionId && sessions.has(sessionId) ? sessionId : randomUUID();
       if (!sessions.has(id)) sessions.set(id, createSession());
-      const result = await handleMessage(sessions.get(id), text);
-      console.log(`[${id.slice(0, 8)}] client: ${text}`);
+      const result = await handleMessage(sessions.get(id), text, { voice: Boolean(voice) });
+      console.log(`[${id.slice(0, 8)}] ${voice ? "appel" : "client"}: ${text}`);
       for (const call of result.toolCalls) console.log(`   outil ${call.name}(${JSON.stringify(call.args)})`);
       if (result.guardTriggered) console.log(`   garde-fou de sortie déclenché : ${result.guardTriggered.join(", ")}`);
       if (result.error) console.log(`   erreur IA : ${result.error}`);
