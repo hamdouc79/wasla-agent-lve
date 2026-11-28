@@ -1,22 +1,46 @@
+import { readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
 import { GoogleGenAI } from "@google/genai";
 import { TOOL_DECLARATIONS, runTool, FAQ } from "./tools.js";
 
-const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
 const MAX_TOOL_ROUNDS = 6;
 
 let client;
 function getClient() {
   if (!process.env.GEMINI_API_KEY) {
-    // Relit .env à la demande : la clé peut être ajoutée sans redémarrer le serveur.
+    // Relit .env à chaque fois que la clé manque : elle peut être ajoutée sans redémarrer.
+    // (process.loadEnvFile ne remplace pas une variable déjà chargée, même vide.)
     try {
-      process.loadEnvFile(new URL("../.env", import.meta.url));
+      const env = parseEnv(readFileSync(new URL("../.env", import.meta.url), "utf8"));
+      if (env.GEMINI_API_KEY) process.env.GEMINI_API_KEY = env.GEMINI_API_KEY.trim();
     } catch {}
   }
   if (!process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY manquante : ajoutez-la dans le fichier .env");
   }
-  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  // Par défaut le SDK réessaie 5 fois avec des pauses jusqu'à 60 s : le chat semblait bloqué.
+  client ??= new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY,
+    httpOptions: { timeout: 30_000, retryOptions: { attempts: 2, maxDelay: 2 } },
+  });
   return client;
+}
+
+// Si le modèle principal est surchargé (503) ou trop lent, on bascule sur un modèle de secours.
+async function generateWithFallback(ai, model, request) {
+  const models = [...new Set([model, FALLBACK_MODEL])];
+  let lastError;
+  for (const m of models) {
+    try {
+      return await ai.models.generateContent({ ...request, model: m });
+    } catch (error) {
+      lastError = error;
+      if (!/503|UNAVAILABLE|429|RESOURCE_EXHAUSTED|timed? ?out|abort/i.test(String(error.message))) throw error;
+    }
+  }
+  throw lastError;
 }
 
 const SYSTEM_PROMPT = `Tu es Wasla, l'assistant du service client de La Voie Express (livraison de colis au Maroc).
@@ -73,8 +97,7 @@ export async function handleMessage(session, text, { model = DEFAULT_MODEL } = {
   try {
     const ai = getClient();
     for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
-      const response = await ai.models.generateContent({
-        model,
+      const response = await generateWithFallback(ai, model, {
         contents: session.history,
         config: {
           systemInstruction: SYSTEM_PROMPT,

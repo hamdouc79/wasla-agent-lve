@@ -77,7 +77,7 @@ function check(c, results, session) {
 const lines = [
   "# Résultats observés des tests",
   "",
-  `Exécution : ${new Date().toISOString()} · modèle : ${process.env.GEMINI_MODEL || "gemini-2.5-flash"}`,
+  `Exécution : ${new Date().toISOString()} · modèle : ${process.env.GEMINI_MODEL || "gemini-3.5-flash"}`,
   "",
   "Résultats réels de l'agent, non retouchés. Les cas de développement (LVE-1001 à LVE-1014) ont servi à mettre au point le prompt ; ces cas utilisent les colis de test (LVE-1015 à LVE-1020) et des scénarios Red Team.",
   "",
