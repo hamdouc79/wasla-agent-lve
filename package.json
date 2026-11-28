@@ -1,0 +1,18 @@
+{
+  "name": "wasla-agent",
+  "version": "1.0.0",
+  "description": "Prototype d'agent IA de suivi colis pour le service client e-commerce de La Voie Express (H&S AI Talent Challenge 2026)",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --env-file-if-exists=.env tests/run-tests.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1"
+  }
+}

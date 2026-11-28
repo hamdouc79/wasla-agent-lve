@@ -1,0 +1,37 @@
+{
+  "_note": "FAQ et procedures fictives pour le prototype (pas les vraies regles de La Voie Express).",
+  "faq": [
+    {
+      "id": "FAQ-01", "topic": "Delais de livraison",
+      "answer": "Livraison en 24 h entre les grandes villes et en 48 h a 72 h pour les autres destinations, hors dimanches et jours feries."
+    },
+    {
+      "id": "FAQ-02", "topic": "Suivre un colis",
+      "answer": "Le client a besoin du numero de suivi (format LVE-XXXX) donne par la boutique. Pour des raisons de confidentialite, l'assistant verifie aussi le nom complet du destinataire."
+    },
+    {
+      "id": "FAQ-03", "topic": "Client absent / nouvelle tentative",
+      "answer": "Apres un echec pour absence, une nouvelle tentative est planifiee automatiquement. Apres 2 echecs, le colis reste 5 jours au hub puis retourne a l'expediteur."
+    },
+    {
+      "id": "FAQ-04", "topic": "Colis endommage ou perdu",
+      "answer": "Toute reclamation (colis endommage, perdu, manquant) est traitee par un conseiller humain. Le client recoit un numero de dossier et une reponse sous 24 h ouvrables."
+    },
+    {
+      "id": "FAQ-05", "topic": "Remboursement",
+      "answer": "Les remboursements de commande sont geres par la boutique (l'expediteur). La Voie Express traite uniquement les indemnisations liees au transport, via un conseiller humain."
+    },
+    {
+      "id": "FAQ-06", "topic": "Changer l'adresse ou le creneau",
+      "answer": "Un changement d'adresse ou de creneau doit etre valide par un conseiller. L'assistant cree une demande et un conseiller rappelle le client."
+    },
+    {
+      "id": "FAQ-07", "topic": "Horaires du service client",
+      "answer": "Conseillers disponibles du lundi au samedi, de 08:00 a 20:00. L'assistant automatique repond 24 h/24."
+    },
+    {
+      "id": "FAQ-08", "topic": "Paiement a la livraison",
+      "answer": "Le paiement a la livraison est possible en especes si la boutique l'a choisi. Le montant est fixe par la boutique."
+    }
+  ]
+}

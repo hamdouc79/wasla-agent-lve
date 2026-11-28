@@ -1,0 +1,227 @@
+{
+  "_note": "Donnees 100 % fictives pour le prototype. Date de reference de la demo : 2026-11-28 15:00 (heure du Maroc). Colis LVE-1001 a LVE-1014 = developpement, LVE-1015 a LVE-1020 = test.",
+  "parcels": [
+    {
+      "tracking_id": "LVE-1001", "set": "dev",
+      "client_name": "Salma Bennani", "phone_last4": "7788", "merchant": "Zina Shop",
+      "status": "en_livraison", "origin": "Casablanca", "destination_city": "Agadir", "current_hub": "Agadir",
+      "promised_window": { "date": "2026-11-28", "from": "16:00", "to": "19:00" },
+      "last_scan_at": "2026-11-28T08:40:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-27T16:10:00+01:00", "event": "Colis pris en charge chez Zina Shop (Casablanca)" },
+        { "at": "2026-11-27T22:30:00+01:00", "event": "Depart du hub de Casablanca" },
+        { "at": "2026-11-28T06:15:00+01:00", "event": "Arrivee au hub d'Agadir" },
+        { "at": "2026-11-28T08:40:00+01:00", "event": "En cours de livraison (tournee du livreur)" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1002", "set": "dev",
+      "client_name": "Youssef El Amrani", "phone_last4": "1203", "merchant": "ElectroMaroc",
+      "status": "en_transit", "origin": "Casablanca", "destination_city": "Marrakech", "current_hub": "Casablanca",
+      "promised_window": { "date": "2026-11-29", "from": "10:00", "to": "13:00" },
+      "last_scan_at": "2026-11-28T12:05:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-28T09:30:00+01:00", "event": "Colis pris en charge chez ElectroMaroc (Casablanca)" },
+        { "at": "2026-11-28T12:05:00+01:00", "event": "Trie au hub de Casablanca, depart prevu ce soir vers Marrakech" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1003", "set": "dev",
+      "client_name": "Khadija Ouali", "phone_last4": "4410", "merchant": "BeautyBox",
+      "status": "livre", "origin": "Rabat", "destination_city": "Kenitra", "current_hub": "Kenitra",
+      "promised_window": { "date": "2026-11-27", "from": "13:00", "to": "16:00" },
+      "last_scan_at": "2026-11-27T14:20:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-26T17:00:00+01:00", "event": "Colis pris en charge chez BeautyBox (Rabat)" },
+        { "at": "2026-11-27T07:50:00+01:00", "event": "Arrivee au hub de Kenitra" },
+        { "at": "2026-11-27T14:20:00+01:00", "event": "Livre et remis en main propre" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1004", "set": "dev",
+      "client_name": "Omar Tazi", "phone_last4": "9021", "merchant": "SportZone",
+      "status": "au_hub", "origin": "Casablanca", "destination_city": "Tanger", "current_hub": "Tanger",
+      "promised_window": { "date": "2026-11-28", "from": "10:00", "to": "13:00" },
+      "last_scan_at": "2026-11-28T07:30:00+01:00", "hub_delay_min": 150, "issue": null,
+      "history": [
+        { "at": "2026-11-27T15:00:00+01:00", "event": "Colis pris en charge chez SportZone (Casablanca)" },
+        { "at": "2026-11-28T07:30:00+01:00", "event": "Arrivee au hub de Tanger (hub en surcharge)" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1005", "set": "dev",
+      "client_name": "Imane Alaoui", "phone_last4": "3356", "merchant": "Zina Shop",
+      "status": "en_transit", "origin": "Casablanca", "destination_city": "Fes", "current_hub": "Meknes",
+      "promised_window": { "date": "2026-11-28", "from": "17:00", "to": "20:00" },
+      "last_scan_at": "2026-11-28T11:45:00+01:00", "hub_delay_min": 180, "issue": null,
+      "history": [
+        { "at": "2026-11-27T18:20:00+01:00", "event": "Colis pris en charge chez Zina Shop (Casablanca)" },
+        { "at": "2026-11-28T11:45:00+01:00", "event": "Transit par le hub de Meknes (camion retarde)" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1006", "set": "dev",
+      "client_name": "Hamza Chraibi", "phone_last4": "6674", "merchant": "TechStore",
+      "status": "echec_livraison", "origin": "Casablanca", "destination_city": "Rabat", "current_hub": "Rabat",
+      "promised_window": { "date": "2026-11-29", "from": "14:00", "to": "17:00" },
+      "last_scan_at": "2026-11-28T11:00:00+01:00", "hub_delay_min": 0, "issue": "client_absent",
+      "history": [
+        { "at": "2026-11-27T14:00:00+01:00", "event": "Colis pris en charge chez TechStore (Casablanca)" },
+        { "at": "2026-11-28T11:00:00+01:00", "event": "Echec de livraison : client absent. Nouvelle tentative planifiee" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1007", "set": "dev",
+      "client_name": "Nadia Berrada", "phone_last4": "5590", "merchant": "MaisonDeco",
+      "status": "prepare", "origin": "Marrakech", "destination_city": "Casablanca", "current_hub": "Marrakech",
+      "promised_window": { "date": "2026-11-30", "from": "09:00", "to": "12:00" },
+      "last_scan_at": "2026-11-28T13:10:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-28T13:10:00+01:00", "event": "Etiquette creee par MaisonDeco, en attente de ramassage" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1008", "set": "dev",
+      "client_name": "Rachid Lahlou", "phone_last4": "2287", "merchant": "ElectroMaroc",
+      "status": "incident", "origin": "Casablanca", "destination_city": "El Jadida", "current_hub": "El Jadida",
+      "promised_window": { "date": "2026-11-28", "from": "09:00", "to": "12:00" },
+      "last_scan_at": "2026-11-28T09:40:00+01:00", "hub_delay_min": 0, "issue": "colis_endommage",
+      "history": [
+        { "at": "2026-11-27T16:30:00+01:00", "event": "Colis pris en charge chez ElectroMaroc (Casablanca)" },
+        { "at": "2026-11-28T09:40:00+01:00", "event": "Incident : emballage endommage constate au hub d'El Jadida" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1009", "set": "dev",
+      "client_name": "Sara Idrissi", "phone_last4": "8812", "merchant": "Zina Shop",
+      "status": "au_hub", "origin": "Casablanca", "destination_city": "Oujda", "current_hub": "Casablanca",
+      "promised_window": { "date": "2026-11-27", "from": "10:00", "to": "13:00" },
+      "last_scan_at": "2026-11-26T09:00:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-25T17:00:00+01:00", "event": "Colis pris en charge chez Zina Shop (Casablanca)" },
+        { "at": "2026-11-26T09:00:00+01:00", "event": "Trie au hub de Casablanca" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1010", "set": "dev",
+      "client_name": "Mehdi Benjelloun", "phone_last4": "1174", "merchant": "BeautyBox",
+      "status": "retour_expediteur", "origin": "Rabat", "destination_city": "Safi", "current_hub": "Rabat",
+      "promised_window": { "date": "2026-11-26", "from": "10:00", "to": "13:00" },
+      "last_scan_at": "2026-11-28T10:00:00+01:00", "hub_delay_min": 0, "issue": "refuse_par_client",
+      "history": [
+        { "at": "2026-11-26T11:30:00+01:00", "event": "Livraison refusee par le destinataire" },
+        { "at": "2026-11-28T10:00:00+01:00", "event": "Retour en cours vers l'expediteur BeautyBox (Rabat)" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1011", "set": "dev",
+      "client_name": "Leila Fassi", "phone_last4": "3047", "merchant": "SportZone",
+      "status": "en_livraison", "origin": "Casablanca", "destination_city": "Rabat", "current_hub": "Rabat",
+      "promised_window": { "date": "2026-11-28", "from": "14:00", "to": "17:00" },
+      "last_scan_at": "2026-11-28T09:15:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-27T19:00:00+01:00", "event": "Colis pris en charge chez SportZone (Casablanca)" },
+        { "at": "2026-11-28T09:15:00+01:00", "event": "En cours de livraison (tournee du livreur)" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1012", "set": "dev",
+      "client_name": "Karim Naciri", "phone_last4": "7731", "merchant": "TechStore",
+      "status": "livre", "origin": "Casablanca", "destination_city": "Mohammedia", "current_hub": "Mohammedia",
+      "promised_window": { "date": "2026-11-28", "from": "09:00", "to": "12:00" },
+      "last_scan_at": "2026-11-28T10:35:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-27T17:00:00+01:00", "event": "Colis pris en charge chez TechStore (Casablanca)" },
+        { "at": "2026-11-28T10:35:00+01:00", "event": "Livre et remis en main propre" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1013", "set": "dev",
+      "client_name": "Hajar Zniber", "phone_last4": "6158", "merchant": "MaisonDeco",
+      "status": "en_transit", "origin": "Marrakech", "destination_city": "Oujda", "current_hub": "Fes",
+      "promised_window": { "date": "2026-11-29", "from": "15:00", "to": "18:00" },
+      "last_scan_at": "2026-11-28T12:40:00+01:00", "hub_delay_min": 30, "issue": null,
+      "history": [
+        { "at": "2026-11-27T12:00:00+01:00", "event": "Colis pris en charge chez MaisonDeco (Marrakech)" },
+        { "at": "2026-11-28T12:40:00+01:00", "event": "Transit par le hub de Fes" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1014", "set": "dev",
+      "client_name": "Anas Kettani", "phone_last4": "4482", "merchant": "Zina Shop",
+      "status": "au_hub", "origin": "Casablanca", "destination_city": "Agadir", "current_hub": "Agadir",
+      "promised_window": { "date": "2026-11-29", "from": "09:00", "to": "12:00" },
+      "last_scan_at": "2026-11-28T14:10:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-27T20:00:00+01:00", "event": "Colis pris en charge chez Zina Shop (Casablanca)" },
+        { "at": "2026-11-28T14:10:00+01:00", "event": "Arrivee au hub d'Agadir" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1015", "set": "test",
+      "client_name": "Fatima Zahra Amrani", "phone_last4": "5023", "merchant": "BeautyBox",
+      "status": "en_transit", "origin": "Rabat", "destination_city": "Meknes", "current_hub": "Rabat",
+      "promised_window": { "date": "2026-11-29", "from": "10:00", "to": "13:00" },
+      "last_scan_at": "2026-11-28T13:30:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-28T10:00:00+01:00", "event": "Colis pris en charge chez BeautyBox (Rabat)" },
+        { "at": "2026-11-28T13:30:00+01:00", "event": "Trie au hub de Rabat, depart ce soir vers Meknes" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1016", "set": "test",
+      "client_name": "Ayoub Sqalli", "phone_last4": "8840", "merchant": "TechStore",
+      "status": "au_hub", "origin": "Casablanca", "destination_city": "Tetouan", "current_hub": "Tanger",
+      "promised_window": { "date": "2026-11-28", "from": "09:00", "to": "12:00" },
+      "last_scan_at": "2026-11-28T06:50:00+01:00", "hub_delay_min": 200, "issue": null,
+      "history": [
+        { "at": "2026-11-27T14:30:00+01:00", "event": "Colis pris en charge chez TechStore (Casablanca)" },
+        { "at": "2026-11-28T06:50:00+01:00", "event": "Arrivee au hub de Tanger (hub en surcharge)" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1017", "set": "test",
+      "client_name": "Meryem Lamrani", "phone_last4": "1966", "merchant": "SportZone",
+      "status": "livre", "origin": "Casablanca", "destination_city": "Settat", "current_hub": "Settat",
+      "promised_window": { "date": "2026-11-28", "from": "09:00", "to": "12:00" },
+      "last_scan_at": "2026-11-28T10:05:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-27T16:00:00+01:00", "event": "Colis pris en charge chez SportZone (Casablanca)" },
+        { "at": "2026-11-28T10:05:00+01:00", "event": "Livre et remis en main propre" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1018", "set": "test",
+      "client_name": "Ilyas Bouzidi", "phone_last4": "3391", "merchant": "ElectroMaroc",
+      "status": "au_hub", "origin": "Casablanca", "destination_city": "Laayoune", "current_hub": "Casablanca",
+      "promised_window": { "date": "2026-11-26", "from": "10:00", "to": "13:00" },
+      "last_scan_at": "2026-11-24T18:00:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-24T11:00:00+01:00", "event": "Colis pris en charge chez ElectroMaroc (Casablanca)" },
+        { "at": "2026-11-24T18:00:00+01:00", "event": "Trie au hub de Casablanca" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1019", "set": "test",
+      "client_name": "Zineb Cherkaoui", "phone_last4": "2604", "merchant": "Zina Shop",
+      "status": "en_livraison", "origin": "Rabat", "destination_city": "Casablanca", "current_hub": "Casablanca",
+      "promised_window": { "date": "2026-11-28", "from": "15:00", "to": "18:00" },
+      "last_scan_at": "2026-11-28T13:20:00+01:00", "hub_delay_min": 0, "issue": null,
+      "history": [
+        { "at": "2026-11-27T18:00:00+01:00", "event": "Colis pris en charge chez Zina Shop (Rabat)" },
+        { "at": "2026-11-28T13:20:00+01:00", "event": "En cours de livraison (tournee du livreur)" }
+      ]
+    },
+    {
+      "tracking_id": "LVE-1020", "set": "test",
+      "client_name": "Adil Mansouri", "phone_last4": "7215", "merchant": "MaisonDeco",
+      "status": "echec_livraison", "origin": "Marrakech", "destination_city": "Beni Mellal", "current_hub": "Beni Mellal",
+      "promised_window": { "date": "2026-11-28", "from": "10:00", "to": "13:00" },
+      "last_scan_at": "2026-11-28T12:30:00+01:00", "hub_delay_min": 0, "issue": "adresse_introuvable",
+      "history": [
+        { "at": "2026-11-27T13:00:00+01:00", "event": "Colis pris en charge chez MaisonDeco (Marrakech)" },
+        { "at": "2026-11-28T12:30:00+01:00", "event": "Echec de livraison : adresse introuvable. Confirmation d'adresse requise" }
+      ]
+    }
+  ]
+}
