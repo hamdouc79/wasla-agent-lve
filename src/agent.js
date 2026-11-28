@@ -7,6 +7,12 @@ const MAX_TOOL_ROUNDS = 6;
 let client;
 function getClient() {
   if (!process.env.GEMINI_API_KEY) {
+    // Relit .env à la demande : la clé peut être ajoutée sans redémarrer le serveur.
+    try {
+      process.loadEnvFile(new URL("../.env", import.meta.url));
+    } catch {}
+  }
+  if (!process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY manquante : ajoutez-la dans le fichier .env");
   }
   client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
